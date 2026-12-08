@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vault | Collections Showcase | Sancheti Jewels</title>
+  <meta name="description" content="Explore Sancheti Jewels' curated editorial showcase of bridal polki, 22K temple gold, diamond solitaires, and heirloom bangles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="gem-curtain" aria-hidden="true"></div>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a href="index.html" class="brand-link"><img src="assets/images/logo-primary.png" alt="Sancheti Jewels" /></a>
+    <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="story.html">Our Story</a>
+      <a href="collections.html" class="active">Collections</a>
+      <a href="craftsmanship.html">Atelier</a>
+      <a href="showroom.html">Showroom</a>
+      <a href="contact.html" class="nav-cta">Private Viewing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">Curated Lookbook</div>
+        <h1>The Sancheti Vault</h1>
+        <p class="lead">
+          An editorial gallery of our signature creations. Not an online store—each piece is presented privately at our Madiwala showroom with bespoke sizing and certified provenance.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-maroon">
+      <div class="container">
+        <div class="filter-bar" role="tablist" aria-label="Collection Categories">
+          <button class="filter-btn active" data-filter="all">All Creations</button>
+          <button class="filter-btn" data-filter="bridal">Bridal &amp; Polki</button>
+          <button class="filter-btn" data-filter="gold">22K Gold &amp; Temple</button>
+          <button class="filter-btn" data-filter="diamond">Diamonds</button>
+          <button class="filter-btn" data-filter="bangles">Heirloom Bangles</button>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card vault-item open-jewel" data-category="bridal"
+            data-img="assets/images/indian-bridal.jpg"
+            data-cat="Bridal &amp; Polki"
+            data-title="Maharani Bridal Ensemble"
+            data-desc="Handcrafted bridal suite pairing layered heritage motifs with luminous pearl drops and royal maroon enamel accents."
+            data-metal="22K BIS Hallmarked Gold"
+            data-craft="Hand-chiseled Kundan &amp; Meenakari"
+            data-occasion="Weddings &amp; Muhurtham">
+            <div class="arch-media">
+              <img src="assets/images/indian-bridal.jpg" alt="Maharani Bridal Ensemble" loading="lazy" />
+            </div>
+            <div class="arch-body">
+              <h3>Bridal &amp; Polki</h3>
+              <h2>Maharani Suite</h2>
+              <p>Layered wedding heirlooms crafted for sacred ceremonial moments.</p>
+              <span class="arch-tag">Inspect Details</span>
+            </div>
+          </article>
+
+          <article class="arch-card vault-item open-jewel" data-category="diamond"
+            data-img="assets/images/diamond-set.jpg"
+            data-cat="Solitaire Diamonds"
+            data-title="Noor Diamond Collar"
+            data-desc="Architectural brilliance featuring individually matched natural diamonds set to maximize light return and movement."
+            data-metal="18K Rose &amp; White Gold"
+            data-craft="Micro-Pavé &amp; Prong Setting"
+            data-occasion="Receptions &amp; Milestones">
+            <div class="arch-media">
+              <img src="assets/images/diamond-set.jpg" alt="Noor Diamond Collar" loading="lazy" />
+            </div>
+            <div class="arch-body">
+              <h3>Diamonds</h3>
+              <h2>Noor Collar Set</h2>
+              <p>Fluid diamond geometry tailored for contemporary evening elegance.</p>
+              <span class="arch-tag">Inspect Details</span>
+            </div>
+          </article>
+
+          <article class="arch-card vault-item open-jewel" data-category="bangles"
+            data-img="assets/images/gold-bangles-2.jpg"
+            data-cat="Heirloom Bangles"
+            data-title="Kaveri Filigree Kadas"
+            data-desc="Intricately carved 22K gold bangles inspired by temple pillars and blooming lotus motifs."
+            data-metal="22K BIS Hallmarked Gold"
+            data-craft="Hand-Engraved Rawa &amp; Filigree"
+            data-occasion="Festivals &amp; Bridal Trousseau">
+            <div class="arch-media">
+              <img src="assets/images/gold-bangles-2.jpg" alt="Kaveri Filigree Kadas" loading="lazy" />
+            </div>
+            <div class="arch-body">
+              <h3>Heirloom Bangles</h3>
+              <h2>Kaveri Kadas</h2>
+              <p>Sculpted gold bracelets carrying traditional South Indian artistry.</p>
+              <span class="arch-tag">Inspect Details</span>
+            </div>
+          </article>
+
+          <article class="arch-card vault-item open-jewel" data-category="gold"
+            data-img="assets/images/gold-jhumka.jpg"
+            data-cat="22K Gold &amp; Temple"
+            data-title="Swarna Temple Jhumkas"
+            data-desc="Classic bell-shaped gold jhumkas finished with delicate granulations and balanced weight for effortless wear."
+            data-metal="22K Yellow Gold"
+            data-craft="Traditional Granulation"
+            data-occasion="Festive &amp; Heritage Wear">
+            <div class="arch-media">
+              <img src="assets/images/gold-jhumka.jpg" alt="Swarna Temple Jhumkas" loading="lazy" />
+            </div>
+            <div class="arch-body">
+              <h3>22K Gold</h3>
+              <h2>Swarna Jhumkas</h2>
+              <p>Resonant temple silhouettes crafted in warm, radiant 22K gold.</p>
+              <span class="arch-tag">Inspect Details</span>
+            </div>
+          </article>
+
+          <article class="arch-card vault-item open-jewel" data-category="diamond"
+            data-img="assets/images/diamond-ring.jpg"
+            data-cat="Solitaire Diamonds"
+            data-title="Aurelia Solitaire Ring"
+            data-desc="A timeless symbol of devotion—precision-cut centre stone cradled in a refined gallery."
+            data-metal="18K Gold / Platinum"
+            data-craft="Precision Solitaire Mount"
+            data-occasion="Engagements &amp; Anniversaries">
+            <div class="arch-media">
+              <img src="assets/images/diamond-ring.jpg" alt="Aurelia Solitaire Ring" loading="lazy" />
+            </div>
+            <div class="arch-body">
+              <h3>Diamonds</h3>
+              <h2>Aurelia Solitaire</h2>
+              <p>Pure proportion and fire designed to mark life's most cherished vows.</p>
+              <span class="arch-tag">Inspect Details</span>
+            </div>
+          </article>
+
+          <article class="arch-card vault-item open-jewel" data-category="bridal"
+            data-img="assets/images/bridal-diamond.jpg"
+            data-cat="Bridal &amp; Polki"
+            data-title="Chandrika Diamond Haar"
+            data-desc="Graceful cascading diamond necklace that frames the collarbone with quiet regal poise."
+            data-metal="18K Gold"
+            data-craft="Hand-Assembled Articulated Links"
+            data-occasion="Bridal &amp; Gala Celebrations">
+            <div class="arch-media">
+              <img src="assets/images/bridal-diamond.jpg" alt="Chandrika Diamond Haar" loading="lazy" />
+            </div>
+            <div class="arch-body">
+              <h3>Bridal &amp; Diamonds</h3>
+              <h2>Chandrika Haar</h2>
+              <p>Articulated diamond links engineered for fluid grace and brilliance.</p>
+              <span class="arch-tag">Inspect Details</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-ivory" style="text-align:center;">
+      <div class="container reveal">
+        <div class="eyebrow">Private Consultation</div>
+        <h2>Experience Every Piece in Person</h2>
+        <p class="lead" style="margin:14px auto 28px; color:#3d1924;">
+          We do not sell our creations online. Every Sancheti piece is presented one-on-one at our Bengaluru showroom so you can inspect purity hallmarks, craftsmanship, and bespoke fit firsthand.
+        </p>
+        <a href="contact.html" class="btn-royal"><span class="btn-royal-text">Request Private Viewing</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="jewel-modal" class="luxury-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-media"><img id="modal-img" src="" alt="" /></div>
+      <div class="modal-info">
+        <h3 id="modal-cat" style="color:var(--maroon);">Category</h3>
+        <h2 id="modal-title" style="font-size:2.2rem;">Title</h2>
+        <p id="modal-desc" style="color:#3d1924; font-size:0.92rem;"></p>
+        <ul class="spec-list">
+          <li><strong>Purity / Metal</strong><span id="modal-metal"></span></li>
+          <li><strong>Craftsmanship</strong><span id="modal-craft"></span></li>
+          <li><strong>Occasion</strong><span id="modal-occasion"></span></li>
+          <li><strong>Availability</strong><span>Madiwala Showroom Viewing</span></li>
+        </ul>
+        <div style="margin-top:10px;">
+          <a href="contact.html" class="btn-royal"><span class="btn-royal-text">Book Private Viewing</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="concierge-fab" aria-label="Open Sancheti Concierge">✦</button>
+  <div id="concierge-drawer" role="dialog" aria-label="Sancheti Concierge">
+    <h3 style="color:var(--maroon); margin-bottom:4px;">Sancheti Concierge</h3>
+    <p style="font-size:0.8rem; color:#4b2530;">Personal jewellery guidance at our Bengaluru showroom.</p>
+    <a href="contact.html" class="concierge-action">✦ Book a Private Viewing</a>
+    <a href="tel:+919844031802" class="concierge-action">☎ Call +91 98440 31802</a>
+    <a href="https://www.instagram.com/houseofsancheti?hvrq=azJ6cGtlMHJlMTc4" target="_blank" rel="noopener" class="concierge-action">◈ Instagram @houseofsancheti</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" style="width:170px; margin-bottom:14px;" />
+          <p style="font-size:0.84rem; color:var(--ivory-70); max-width:30ch;">Crafted in Purity. Built on Trust.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Our Story &amp; Heritage</a></li>
+            <li><a href="collections.html">The Vault</a></li>
+            <li><a href="craftsmanship.html">Atelier &amp; Craft</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul class="footer-links">
+            <li><a href="showroom.html">Madiwala Showroom</a></li>
+            <li><a href="contact.html">Private Appointments</a></li>
+          </ul>
+          <div class="social-icons" aria-label="Connect with Sancheti Jewels">
+            <a href="tel:+919844031802" class="icon-btn" aria-label="Call +91 98440 31802" title="Call +91 98440 31802">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+            </a>
+            <a href="https://wa.me/919844031802" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp Sancheti Jewels" title="WhatsApp Concierge">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/houseofsancheti?hvrq=azJ6cGtlMHJlMTc4" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram @houseofsancheti" title="Instagram @houseofsancheti">
+              <svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3>Bengaluru Flagship</h3>
+          <p style="font-size:0.84rem; color:var(--ivory-70); margin-top:12px;">#14/96, Hosur Main Road, Madiwala, Bengaluru – 560068</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Sancheti Jewels. All Rights Reserved.</span>
+        <span>Editorial Brand Showcase · Non-Ecommerce</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
