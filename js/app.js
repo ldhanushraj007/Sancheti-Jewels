@@ -1,16 +1,30 @@
-/* ==========================================================================
-   SANCHETI JEWELS — Interactive Animation & Luxury FX Engine
-   ========================================================================== */
+/* Sancheti Jewels — Interactive 3D Experience & Luxury Motion Engine */
 
-(() => {
-  'use strict';
+document.addEventListener('DOMContentLoaded', () => {
+  initGemCurtain();
+  initHeaderAndDrawer();
+  initScrollProgress();
+  initHero3DParallax();
+  initScroll3DParallax();
+  initRevealObserver();
+  initScrubQuote();
+  initArchCardTilt();
+  initSparkleCanvas();
+  initJewelModal();
+  initLoupeStage();
+  initLiveStoreStatus();
+  initFaqAccordion();
+  initAppointmentForm();
+  initCollectionFilters();
+});
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 1. 70x Diamond Iris Page Transition */
+function initGemCurtain() {
+  const curtain = document.getElementById('gem-curtain');
+  if (!curtain) return;
 
-  /* 1. Gemstone Iris Page Transition */
-  const gemCurtain = document.getElementById('gem-curtain');
   window.addEventListener('pageshow', () => {
-    if (gemCurtain) gemCurtain.classList.remove('expand');
+    curtain.classList.remove('active');
   });
 
   document.querySelectorAll('a[href]').forEach((link) => {
@@ -18,319 +32,422 @@
     if (
       !href ||
       href.startsWith('#') ||
-      href.startsWith('http') ||
       href.startsWith('mailto:') ||
       href.startsWith('tel:') ||
-      link.target === '_blank'
+      href.startsWith('http') ||
+      link.hasAttribute('target')
     ) {
       return;
     }
+
     link.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reducedMotion || !gemCurtain) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      gemCurtain.classList.add('expand');
+      curtain.classList.add('active');
       setTimeout(() => {
         window.location.href = href;
       }, 480);
     });
   });
+}
 
-  /* 3. Header Scroll State & Scroll Progress */
+/* 2. Header Scroll & Mobile/Tablet Fullscreen Drawer */
+function initHeaderAndDrawer() {
   const header = document.querySelector('.site-header');
-  const progressBar = document.getElementById('scroll-progress');
-  const navToggle = document.querySelector('.nav-toggle');
+  const toggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
 
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 36);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (toggle && navLinks) {
+    const closeMenu = () => {
+      toggle.classList.remove('open');
+      navLinks.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
       document.body.classList.toggle('menu-open', isOpen);
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-      navToggle.textContent = isOpen ? '✕' : '☰';
+      toggle.setAttribute('aria-expanded', String(isOpen));
     });
+
     navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        document.body.classList.remove('menu-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.textContent = '☰';
-      });
+      a.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        closeMenu();
+      }
     });
   }
+}
 
-  /* 4. Scroll-Scrubbed Storytelling Quote */
-  const scrubQuotes = Array.from(document.querySelectorAll('.scrub-quote'));
-  scrubQuotes.forEach((el) => {
-    const words = el.textContent.trim().split(/\s+/);
-    const accentWords = (el.dataset.accents || '').toLowerCase().split(',');
-    el.innerHTML = words
-      .map((w) => {
-        const clean = w.toLowerCase().replace(/[^a-z]/g, '');
-        const cls = accentWords.includes(clean) ? ' class="accent"' : '';
-        return `<span${cls}>${w}</span>`;
-      })
-      .join(' ');
-  });
+/* 3. Scroll Progress Bar */
+function initScrollProgress() {
+  const bar = document.querySelector('.scroll-progress');
+  if (!bar) return;
 
-  function updateScrubQuotes() {
-    const vh = window.innerHeight;
-    scrubQuotes.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.65 + rect.height)));
-      const spans = el.querySelectorAll('span');
-      const activeCount = Math.floor(progress * spans.length);
-      spans.forEach((sp, i) => {
-        sp.classList.toggle('lit', i <= activeCount);
-      });
-    });
-  }
-
-  const updateScroll = () => {
-    const y = window.scrollY;
-    if (header) header.classList.toggle('scrolled', y > 40);
-    if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
-      progressBar.style.width = `${pct}%`;
-    }
-    updateScrubQuotes();
+  const updateBar = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
   };
 
-  window.addEventListener('scroll', updateScroll, { passive: true });
-  updateScroll();
+  window.addEventListener('scroll', updateBar, { passive: true });
+  updateBar();
+}
 
-  /* 5. IntersectionObserver Reveals (with reliable viewport fallback) */
-  const reveals = Array.from(document.querySelectorAll('.reveal, .reveal-clip'));
-  const checkRevealsInView = () => {
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    reveals.forEach((el) => {
-      if (el.classList.contains('seen')) return;
+/* 4. Subtle Ambient Depth on Hero Orbital Rings (No wobbly card tilt) */
+function initHero3DParallax() {
+  const hero = document.querySelector('.hero-orbital');
+  const orbitStage = document.querySelector('.orbit-stage');
+  if (!hero || !orbitStage || window.matchMedia('(pointer: coarse)').matches) return;
+
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    orbitStage.style.transform = `translate3d(${(nx * 18).toFixed(1)}px, ${(ny * 14).toFixed(1)}px, 0)`;
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    orbitStage.style.transform = 'translate3d(0, 0, 0)';
+  });
+}
+
+/* 5. Scroll-Driven 3D Depth Parallax on .parallax-3d & .scroll-3d Elements */
+function initScroll3DParallax() {
+  const els = document.querySelectorAll('.parallax-3d, .scroll-3d');
+  if (!els.length) return;
+
+  const updateParallax = () => {
+    const vh = window.innerHeight;
+    els.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top <= vh + 80) {
-        el.classList.add('seen');
+      const center = rect.top + rect.height / 2;
+      const offset = (center - vh / 2) / vh; // -0.5 to 0.5 around viewport center
+      const speed = parseFloat(el.dataset.depth || '18');
+      const tilt = parseFloat(el.dataset.tilt || '6');
+      const yMove = offset * speed;
+      const rx = Math.max(-8, Math.min(8, offset * tilt));
+      const scale = el.classList.contains('scroll-3d')
+        ? Math.max(0.94, 1 - Math.abs(offset) * 0.06)
+        : 1;
+      el.style.transform = `perspective(1100px) translateY(${yMove.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    });
+  };
+
+  window.addEventListener('scroll', updateParallax, { passive: true });
+  updateParallax();
+}
+
+/* 6. Reveal Observer + Scroll Fallback (Nothing stays invisible) */
+function initRevealObserver() {
+  const targets = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-clip');
+  if (!targets.length) return;
+
+  const revealVisible = () => {
+    const vh = window.innerHeight;
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94) {
+        el.classList.add('visible');
       }
     });
   };
 
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
+    const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('seen');
-            io.unobserve(entry.target);
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.02, rootMargin: '80px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -25px 0px' }
     );
-    reveals.forEach((el) => io.observe(el));
-  }
-  window.addEventListener('scroll', checkRevealsInView, { passive: true });
-  window.addEventListener('load', checkRevealsInView);
-  checkRevealsInView();
-
-  /* 6. 3D Arch Card Tilt + Radial Gold Spotlight */
-  if (!reducedMotion) {
-    document.querySelectorAll('.arch-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rx = ((y / rect.height) - 0.5) * -7;
-        const ry = ((x / rect.width) - 0.5) * 7;
-        card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
-        card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
+    targets.forEach((el) => obs.observe(el));
   }
 
-  /* 7. Subtle Fine Gold-Dust Shimmer Canvas */
-  const canvas = document.getElementById('sparkle-canvas');
-  if (canvas && !reducedMotion) {
-    const ctx = canvas.getContext('2d');
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
+  window.addEventListener('scroll', revealVisible, { passive: true });
+  revealVisible();
+}
 
-    window.addEventListener('resize', () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+/* 7. Scrub Quote Word Illumination */
+function initScrubQuote() {
+  const quote = document.querySelector('.scrub-quote');
+  if (!quote) return;
+
+  const text = quote.textContent.trim();
+  const words = text.split(/\s+/);
+  quote.innerHTML = words.map((w) => `<span>${w}</span>`).join(' ');
+  const spans = quote.querySelectorAll('span');
+
+  const updateQuote = () => {
+    const rect = quote.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (vh * 0.55)));
+    const litCount = Math.floor(progress * spans.length);
+    spans.forEach((span, idx) => {
+      span.classList.toggle('lit', idx <= litCount);
     });
+  };
 
-    const particles = Array.from({ length: 18 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: -0.08 - Math.random() * 0.2,
-      size: 0.8 + Math.random() * 1.3,
-      alpha: 0.15 + Math.random() * 0.3,
-      phase: Math.random() * Math.PI * 2,
-    }));
+  window.addEventListener('scroll', updateQuote, { passive: true });
+  updateQuote();
+}
 
-    const renderParticles = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.phase += 0.02;
-        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
+/* 8. Radial Gold Spotlight on Cards (Rock-solid, no 3D hover wobble) */
+function initArchCardTilt() {
+  const cards = document.querySelectorAll('.arch-card, .moment-card');
+  if (!cards.length || window.matchMedia('(pointer: coarse)').matches) return;
 
-        ctx.save();
-        ctx.globalAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
-        ctx.fillStyle = '#C9943C';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      requestAnimationFrame(renderParticles);
-    };
-    requestAnimationFrame(renderParticles);
-  }
-
-  /* 8. Floating Concierge FAB */
-  const fab = document.getElementById('concierge-fab');
-  const drawer = document.getElementById('concierge-drawer');
-  if (fab && drawer) {
-    fab.addEventListener('click', () => {
-      drawer.classList.toggle('open');
-    });
-  }
-
-  /* 9. Collections Vault Filter & Lightbox Modal */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const vaultItems = document.querySelectorAll('.vault-item');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cat = btn.dataset.filter;
-      vaultItems.forEach((item) => {
-        const match = cat === 'all' || item.dataset.category === cat;
-        item.classList.toggle('hidden', !match);
-      });
-    });
-  });
-
-  const modal = document.getElementById('jewel-modal');
-  if (modal) {
-    const mImg = modal.querySelector('#modal-img');
-    const mCat = modal.querySelector('#modal-cat');
-    const mTitle = modal.querySelector('#modal-title');
-    const mDesc = modal.querySelector('#modal-desc');
-    const mMetal = modal.querySelector('#modal-metal');
-    const mCraft = modal.querySelector('#modal-craft');
-    const mOccasion = modal.querySelector('#modal-occasion');
-
-    document.querySelectorAll('.open-jewel').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        mImg.src = trigger.dataset.img;
-        mImg.alt = trigger.dataset.title;
-        mCat.textContent = trigger.dataset.cat;
-        mTitle.textContent = trigger.dataset.title;
-        mDesc.textContent = trigger.dataset.desc;
-        mMetal.textContent = trigger.dataset.metal;
-        mCraft.textContent = trigger.dataset.craft;
-        mOccasion.textContent = trigger.dataset.occasion;
-        modal.classList.add('open');
-      });
-    });
-
-    const closeModal = () => modal.classList.remove('open');
-    modal.querySelector('.modal-close')?.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-  }
-
-  /* 10. Craftsmanship Loupe Magnifier & Tabs */
-  const loupeStage = document.querySelector('.loupe-stage');
-  const loupeLens = document.querySelector('.loupe-lens');
-  const loupeImg = loupeStage?.querySelector('img');
-  if (loupeStage && loupeLens && loupeImg) {
-    const zoom = 2.2;
-    loupeStage.addEventListener('mousemove', (e) => {
-      const rect = loupeStage.getBoundingClientRect();
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      loupeLens.style.opacity = '1';
-      loupeLens.style.left = `${x}px`;
-      loupeLens.style.top = `${y}px`;
-      loupeLens.style.backgroundImage = `url('${loupeImg.src}')`;
-      loupeLens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
-      loupeLens.style.backgroundPosition = `${-(x * zoom - 82)}px ${-(y * zoom - 82)}px`;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+
+      card.style.setProperty('--x', `${px}%`);
+      card.style.setProperty('--y', `${py}%`);
     });
-    loupeStage.addEventListener('mouseleave', () => {
-      loupeLens.style.opacity = '0';
-    });
+  });
+}
+
+/* 9. Gold Dust & 4-Point Star Sparkle Canvas (No custom cursor) */
+function initSparkleCanvas() {
+  const canvas = document.getElementById('sparkle-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const count = window.innerWidth < 768 ? 24 : 46;
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 1.9 + 0.6,
+    vy: -(Math.random() * 0.28 + 0.08),
+    vx: (Math.random() - 0.5) * 0.16,
+    alpha: Math.random() * 0.65 + 0.2,
+    phase: Math.random() * Math.PI * 2,
+    star: Math.random() > 0.72
+  }));
+
+  function drawStar(cx, cy, radius, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = `rgba(229, 185, 104, ${alpha})`;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      ctx.rotate(Math.PI / 2);
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(radius * 0.22, radius * 0.22, 0, radius * 2.6);
+      ctx.quadraticCurveTo(-radius * 0.22, radius * 0.22, 0, 0);
+    }
+    ctx.fill();
+    ctx.restore();
   }
 
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.phase += 0.025;
+
+      if (p.y < -12) p.y = h + 12;
+      if (p.x < -12) p.x = w + 12;
+      if (p.x > w + 12) p.x = -12;
+
+      const twinkle = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
+      if (p.star) {
+        drawStar(p.x, p.y, p.r, twinkle);
+      } else {
+        ctx.fillStyle = `rgba(229, 185, 104, ${twinkle})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+/* 10. Lightbox Detail Modal */
+function initJewelModal() {
+  const modal = document.getElementById('jewel-modal');
+  if (!modal) return;
+
+  const imgEl = modal.querySelector('#modal-img');
+  const tagEl = modal.querySelector('#modal-tag');
+  const titleEl = modal.querySelector('#modal-title');
+  const descEl = modal.querySelector('#modal-desc');
+  const specsEl = modal.querySelector('#modal-specs');
+  const waBtn = modal.querySelector('#modal-wa-btn');
+  const closeBtn = modal.querySelector('.modal-close');
+
+  const closeModal = () => modal.classList.remove('open');
+
+  document.querySelectorAll('[data-jewel-title]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a[href^="http"]')) return;
+      const title = card.dataset.jewelTitle || '';
+      const tag = card.dataset.jewelTag || 'Sancheti Archive';
+      const desc = card.dataset.jewelDesc || '';
+      const img = card.dataset.jewelImg || '';
+      const specs = (card.dataset.jewelSpecs || 'BIS 916 Hallmarked|Handcrafted in Bengaluru|Private Showroom Viewing').split('|');
+
+      if (imgEl && img) imgEl.src = img;
+      if (tagEl) tagEl.textContent = tag;
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+      if (specsEl) {
+        specsEl.innerHTML = specs.map((s) => `<span class="spec-pill">${s}</span>`).join('');
+      }
+      if (waBtn) {
+        const msg = encodeURIComponent(`Namaste Sancheti Jewels, I would like to inquire about a private viewing for "${title}" (${tag}).`);
+        waBtn.href = `https://wa.me/919844031802?text=${msg}`;
+      }
+      modal.classList.add('open');
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+}
+
+/* 11. Interactive Jeweller's Loupe Magnification */
+function initLoupeStage() {
+  const stage = document.querySelector('.loupe-stage');
+  if (!stage) return;
+  const img = stage.querySelector('img');
+  const lens = stage.querySelector('.loupe-lens');
+  if (!img || !lens) return;
+
+  stage.addEventListener('mousemove', (e) => {
+    const rect = stage.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = (x / rect.width) * 100;
+    const py = (y / rect.height) * 100;
+
+    lens.style.opacity = '1';
+    lens.style.left = `${x}px`;
+    lens.style.top = `${y}px`;
+    lens.style.backgroundImage = `url('${img.src}')`;
+    lens.style.backgroundSize = `${rect.width * 2.1}px ${rect.height * 2.1}px`;
+    lens.style.backgroundPosition = `${px}% ${py}%`;
+  });
+
+  stage.addEventListener('mouseleave', () => {
+    lens.style.opacity = '0';
+  });
+}
+
+/* 12. Live Bengaluru Showroom Status (IST) */
+function initLiveStoreStatus() {
+  const badge = document.getElementById('live-store-status');
+  if (!badge) return;
+
+  const now = new Date();
+  const istString = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+  const ist = new Date(istString);
+  const day = ist.getDay(); // 0 = Sun
+  const hour = ist.getHours() + ist.getMinutes() / 60;
+
+  let isOpen = false;
+  if (day === 0) {
+    isOpen = hour >= 10 && hour < 14;
+  } else {
+    isOpen = hour >= 10 && hour < 20;
+  }
+
+  badge.textContent = isOpen
+    ? '● Showroom Open Now · Madiwala, Bengaluru'
+    : '○ Showroom Closed · Opens 10:00 AM IST';
+  badge.style.color = isOpen ? '#8CE09A' : '#E5B968';
+}
+
+/* 13. FAQ Accordion */
+function initFaqAccordion() {
+  document.querySelectorAll('.faq-q').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    });
+  });
+}
+
+/* 14. Appointment Form -> WhatsApp Concierge (+91 98440 31802) */
+function initAppointmentForm() {
+  const form = document.getElementById('appointment-form');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = (form.querySelector('#appt-name, #guest-name')?.value || '').trim() || 'Guest';
+    const phone = (form.querySelector('#appt-phone, #guest-phone')?.value || '').trim() || 'Not provided';
+    const collection = form.querySelector('#appt-collection, #guest-interest')?.value || 'General Vault Viewing';
+    const date = form.querySelector('#appt-date, #guest-date')?.value || 'Flexible';
+    const notes = (form.querySelector('#appt-notes, #guest-notes')?.value || '').trim() || 'None';
+
+    const message = [
+      '*Sancheti Jewels — Private Viewing Request*',
+      `*Name:* ${name}`,
+      `*Phone:* ${phone}`,
+      `*Collection of Interest:* ${collection}`,
+      `*Preferred Date:* ${date}`,
+      `*Notes:* ${notes}`
+    ].join('\n');
+
+    const waUrl = `https://wa.me/919844031802?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, '_blank', 'noopener');
+  });
+}
+
+/* 15. Collections Category Filters */
+function initCollectionFilters() {
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('[data-category]');
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById(target)?.classList.add('active');
+
+      cards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? 'flex' : 'none';
+      });
     });
   });
-
-  /* 11. Live IST Showroom Open/Closed Status */
-  const statusEl = document.getElementById('live-store-status');
-  if (statusEl) {
-    const now = new Date();
-    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-    const ist = new Date(utc + 5.5 * 3600000);
-    const day = ist.getDay();
-    const hour = ist.getHours() + ist.getMinutes() / 60;
-    const isOpen = day === 0 ? (hour >= 10 && hour < 14) : (hour >= 10 && hour < 20);
-    statusEl.innerHTML = isOpen
-      ? '<span class="status-dot"></span> Showroom Open Now (IST)'
-      : '<span class="status-dot closed"></span> Currently Closed · Opens 10:00 AM IST';
-  }
-
-  /* 12. FAQ Accordion & Appointment Form */
-  document.querySelectorAll('.faq-q').forEach((q) => {
-    q.addEventListener('click', () => {
-      q.parentElement.classList.toggle('open');
-    });
-  });
-
-  const apptForm = document.getElementById('appointment-form');
-  const apptSuccess = document.getElementById('appointment-success');
-  if (apptForm && apptSuccess) {
-    apptForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = apptForm.querySelector('#guest-name')?.value.trim() || 'Valued Guest';
-      const phone = apptForm.querySelector('#guest-phone')?.value.trim() || 'Not provided';
-      const interest = apptForm.querySelector('#guest-interest')?.value || 'General Viewing';
-      const date = apptForm.querySelector('#guest-date')?.value || 'Flexible';
-      const notes = apptForm.querySelector('#guest-notes')?.value.trim() || 'None';
-
-      const msg = [
-        '✦ *Sancheti Jewels — Private Viewing Request*',
-        `*Name:* ${name}`,
-        `*Phone:* ${phone}`,
-        `*Collection of Interest:* ${interest}`,
-        `*Preferred Date:* ${date}`,
-        `*Notes / Occasion:* ${notes}`
-      ].join('\n');
-
-      const waUrl = `https://wa.me/919844031802?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank', 'noopener');
-
-      apptSuccess.hidden = false;
-      apptSuccess.innerHTML = `<strong>✦ Redirecting to WhatsApp Concierge</strong><br>Your appointment details for <em>${interest}</em> are ready to send to <strong>+91 98440 31802</strong>.<br><a href="${waUrl}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:var(--gold);text-decoration:underline;">Click here if WhatsApp did not open automatically</a>`;
-      apptForm.reset();
-    });
-  }
-})();
+}

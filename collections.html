@@ -3,257 +3,498 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Vault | Collections Showcase | Sancheti Jewels</title>
-  <meta name="description" content="Explore Sancheti Jewels' curated editorial showcase of bridal polki, 22K temple gold, diamond solitaires, and heirloom bangles." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <title>Collections | Sancheti Jewels Bengaluru</title>
+  <meta name="description" content="Explore Sancheti Jewels' curated collections: 22K BIS 916 temple nakshi bangles, Lakshmi chains, bridal harams, and certified diamond suites." />
+  <link rel="icon" type="image/png" href="assets/images/logo-symbol.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div id="scroll-progress" aria-hidden="true"></div>
-  <div id="gem-curtain" aria-hidden="true"></div>
+  <div class="scroll-progress"></div>
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
 
+  <div id="gem-curtain" aria-hidden="true">
+    <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" />
+  </div>
+
   <header class="site-header">
-    <a href="index.html" class="brand-link"><img src="assets/images/logo-primary.png" alt="Sancheti Jewels" /></a>
-    <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html">Home</a>
-      <a href="story.html">Our Story</a>
-      <a href="collections.html" class="active">Collections</a>
-      <a href="craftsmanship.html">Atelier</a>
-      <a href="showroom.html">Showroom</a>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Sancheti Jewels Home">
+        <img src="assets/images/logo-primary.png" alt="Sancheti Jewels Logo" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="collections.html" class="active">Collections</a></li>
+        <li><a href="craftsmanship.html">Atelier</a></li>
+        <li><a href="showroom.html">Showroom</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
       <a href="contact.html" class="nav-cta">Private Viewing</a>
-    </nav>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">Curated Lookbook</div>
-        <h1>The Sancheti Vault</h1>
-        <p class="lead">
-          An editorial gallery of our signature creations. Not an online store—each piece is presented privately at our Madiwala showroom with bespoke sizing and certified provenance.
+    <!-- Hero -->
+    <section class="hero-orbital" style="min-height: 58vh; padding-bottom: 3rem;">
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orbit b"></div>
+      </div>
+
+      <div class="hero-orbital-content">
+        <div class="section-eyebrow">The Sancheti Vault</div>
+        <h1 class="hero-h1">
+          <span class="word" style="animation-delay:0.06s">Curated</span>
+          <span class="word gold-word" style="animation-delay:0.16s">Heirloom</span>
+          <span class="word" style="animation-delay:0.26s">Collections</span>
+        </h1>
+        <p class="hero-sub" style="margin-bottom: 0;">
+          Every creation in our Bengaluru vault is crafted for in-person inspection and family heirloom ownership — never mass-listed online.
         </p>
       </div>
     </section>
 
-    <section class="section-maroon">
+    <div class="marquee-band">
+      <div class="marquee-track">
+        <span>22K Temple Nakshi Bangles ✦</span>
+        <span>Lakshmi Heritage Chains ✦</span>
+        <span>Bridal Muhurtham Sets ✦</span>
+        <span>Certified Natural Diamonds ✦</span>
+        <span>22K Temple Nakshi Bangles ✦</span>
+        <span>Lakshmi Heritage Chains ✦</span>
+        <span>Bridal Muhurtham Sets ✦</span>
+        <span>Certified Natural Diamonds ✦</span>
+      </div>
+    </div>
+
+    <!-- Filterable Archive -->
+    <section class="section-pad surface-velvet">
       <div class="container">
-        <div class="filter-bar" role="tablist" aria-label="Collection Categories">
+        <div class="filter-bar reveal">
           <button class="filter-btn active" data-filter="all">All Creations</button>
-          <button class="filter-btn" data-filter="bridal">Bridal &amp; Polki</button>
+          <button class="filter-btn" data-filter="bangles">Temple Bangles</button>
+          <button class="filter-btn" data-filter="bridal">Bridal &amp; Chains</button>
           <button class="filter-btn" data-filter="gold">22K Gold &amp; Temple</button>
-          <button class="filter-btn" data-filter="diamond">Diamonds</button>
-          <button class="filter-btn" data-filter="bangles">Heirloom Bangles</button>
+          <button class="filter-btn" data-filter="diamonds">Diamonds</button>
         </div>
 
-        <div class="arch-grid">
-          <article class="arch-card vault-item open-jewel" data-category="bridal"
-            data-img="assets/images/indian-bridal.jpg"
-            data-cat="Bridal &amp; Polki"
-            data-title="Maharani Bridal Ensemble"
-            data-desc="Handcrafted bridal suite pairing layered heritage motifs with luminous pearl drops and royal maroon enamel accents."
-            data-metal="22K BIS Hallmarked Gold"
-            data-craft="Hand-chiseled Kundan &amp; Meenakari"
-            data-occasion="Weddings &amp; Muhurtham">
-            <div class="arch-media">
-              <img src="assets/images/indian-bridal.jpg" alt="Maharani Bridal Ensemble" loading="lazy" />
+        <div class="grid-3 arch-grid-3d">
+          <!-- New 11 Product Photos + Signature Pieces -->
+          <article class="arch-card reveal" data-category="bridal"
+            data-jewel-title="Gajalakshmi Temple Chain Suite"
+            data-jewel-tag="Bridal &amp; Chains"
+            data-jewel-img="assets/images/products/chains-temple-lakshmi.jpg"
+            data-jewel-desc="Sacred 22K BIS 916 Lakshmi temple pendant chains paired with hand-braided antique gold links."
+            data-jewel-specs="22K BIS 916 Gold|Temple Lakshmi Medallion|Madiwala Vault"
+            style="cursor:pointer;">
+            <div class="arch-badge">New Arrival</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/chains-temple-lakshmi.jpg" alt="Gajalakshmi Temple Chain Suite" />
             </div>
-            <div class="arch-body">
-              <h3>Bridal &amp; Polki</h3>
-              <h2>Maharani Suite</h2>
-              <p>Layered wedding heirlooms crafted for sacred ceremonial moments.</p>
-              <span class="arch-tag">Inspect Details</span>
-            </div>
-          </article>
-
-          <article class="arch-card vault-item open-jewel" data-category="diamond"
-            data-img="assets/images/diamond-set.jpg"
-            data-cat="Solitaire Diamonds"
-            data-title="Noor Diamond Collar"
-            data-desc="Architectural brilliance featuring individually matched natural diamonds set to maximize light return and movement."
-            data-metal="18K Rose &amp; White Gold"
-            data-craft="Micro-Pavé &amp; Prong Setting"
-            data-occasion="Receptions &amp; Milestones">
-            <div class="arch-media">
-              <img src="assets/images/diamond-set.jpg" alt="Noor Diamond Collar" loading="lazy" />
-            </div>
-            <div class="arch-body">
-              <h3>Diamonds</h3>
-              <h2>Noor Collar Set</h2>
-              <p>Fluid diamond geometry tailored for contemporary evening elegance.</p>
-              <span class="arch-tag">Inspect Details</span>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Bridal &amp; Chains</div>
+              <h3>Lakshmi Temple Chains</h3>
+              <p>Intricately embossed temple Lakshmi motifs suspended from hand-woven 22K gold chains.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
             </div>
           </article>
 
-          <article class="arch-card vault-item open-jewel" data-category="bangles"
-            data-img="assets/images/gold-bangles-2.jpg"
-            data-cat="Heirloom Bangles"
-            data-title="Kaveri Filigree Kadas"
-            data-desc="Intricately carved 22K gold bangles inspired by temple pillars and blooming lotus motifs."
-            data-metal="22K BIS Hallmarked Gold"
-            data-craft="Hand-Engraved Rawa &amp; Filigree"
-            data-occasion="Festivals &amp; Bridal Trousseau">
-            <div class="arch-media">
-              <img src="assets/images/gold-bangles-2.jpg" alt="Kaveri Filigree Kadas" loading="lazy" />
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Royal Nakshi Peacock Kada"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/bangles-gold.jpg"
+            data-jewel-desc="Sculptural temple kada bangle featuring opposing mythical makara &amp; peacock carvings with ruby cabochon highlights."
+            data-jewel-specs="22K BIS 916 Gold|Sculpted Relief|Hinged Screw Clasp"
+            style="cursor:pointer;">
+            <div class="arch-badge">Signature Kada</div>
+            <div class="arch-card-media">
+              <img src="assets/images/bangles-gold.jpg" alt="Royal Nakshi Peacock Kada" />
             </div>
-            <div class="arch-body">
-              <h3>Heirloom Bangles</h3>
-              <h2>Kaveri Kadas</h2>
-              <p>Sculpted gold bracelets carrying traditional South Indian artistry.</p>
-              <span class="arch-tag">Inspect Details</span>
-            </div>
-          </article>
-
-          <article class="arch-card vault-item open-jewel" data-category="gold"
-            data-img="assets/images/gold-jhumka.jpg"
-            data-cat="22K Gold &amp; Temple"
-            data-title="Swarna Temple Jhumkas"
-            data-desc="Classic bell-shaped gold jhumkas finished with delicate granulations and balanced weight for effortless wear."
-            data-metal="22K Yellow Gold"
-            data-craft="Traditional Granulation"
-            data-occasion="Festive &amp; Heritage Wear">
-            <div class="arch-media">
-              <img src="assets/images/gold-jhumka.jpg" alt="Swarna Temple Jhumkas" loading="lazy" />
-            </div>
-            <div class="arch-body">
-              <h3>22K Gold</h3>
-              <h2>Swarna Jhumkas</h2>
-              <p>Resonant temple silhouettes crafted in warm, radiant 22K gold.</p>
-              <span class="arch-tag">Inspect Details</span>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Royal Nakshi Kada</h3>
+              <p>Statement 22K gold temple kada crowned with hand-chiseled peacock and ruby accents.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
             </div>
           </article>
 
-          <article class="arch-card vault-item open-jewel" data-category="diamond"
-            data-img="assets/images/diamond-ring.jpg"
-            data-cat="Solitaire Diamonds"
-            data-title="Aurelia Solitaire Ring"
-            data-desc="A timeless symbol of devotion—precision-cut centre stone cradled in a refined gallery."
-            data-metal="18K Gold / Platinum"
-            data-craft="Precision Solitaire Mount"
-            data-occasion="Engagements &amp; Anniversaries">
-            <div class="arch-media">
-              <img src="assets/images/diamond-ring.jpg" alt="Aurelia Solitaire Ring" loading="lazy" />
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Ashtalakshmi Grand Bangle Pair"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-lakshmi-1.jpg"
+            data-jewel-desc="Heavyweight 22K temple bangle pair (GAB386 · 44.390 Gms) sculpted with alternating Lakshmi medallions and ruby-tipped borders."
+            data-jewel-specs="44.390 Gms · GAB386|22K BIS 916 Gold|Ashtalakshmi Carving"
+            style="cursor:pointer;">
+            <div class="arch-badge">44.390 Gms · GAB386</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-lakshmi-1.jpg" alt="Ashtalakshmi Grand Bangle Pair" />
             </div>
-            <div class="arch-body">
-              <h3>Diamonds</h3>
-              <h2>Aurelia Solitaire</h2>
-              <p>Pure proportion and fire designed to mark life's most cherished vows.</p>
-              <span class="arch-tag">Inspect Details</span>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Ashtalakshmi Medallion Bangles</h3>
+              <p>Grand scalloped temple bangles with beaded granulation and crimson Kemp highlights.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
             </div>
           </article>
 
-          <article class="arch-card vault-item open-jewel" data-category="bridal"
-            data-img="assets/images/bridal-diamond.jpg"
-            data-cat="Bridal &amp; Polki"
-            data-title="Chandrika Diamond Haar"
-            data-desc="Graceful cascading diamond necklace that frames the collarbone with quiet regal poise."
-            data-metal="18K Gold"
-            data-craft="Hand-Assembled Articulated Links"
-            data-occasion="Bridal &amp; Gala Celebrations">
-            <div class="arch-media">
-              <img src="assets/images/bridal-diamond.jpg" alt="Chandrika Diamond Haar" loading="lazy" />
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Lakshmi Peacock Kemp Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-lakshmi-2.jpg"
+            data-jewel-desc="Handcrafted 22K temple bangle pair (GAB370 · 30.140 Gms) featuring seated Lakshmi framed by ruby peacock plumes and emerald cabochons."
+            data-jewel-specs="30.140 Gms · GAB370|22K BIS 916 Gold|Ruby &amp; Emerald Stones"
+            style="cursor:pointer;">
+            <div class="arch-badge">30.140 Gms · GAB370</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-lakshmi-2.jpg" alt="Lakshmi Peacock Kemp Bangles" />
             </div>
-            <div class="arch-body">
-              <h3>Bridal &amp; Diamonds</h3>
-              <h2>Chandrika Haar</h2>
-              <p>Articulated diamond links engineered for fluid grace and brilliance.</p>
-              <span class="arch-tag">Inspect Details</span>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Lakshmi Emerald Kemp Bangles</h3>
+              <p>Classic South Indian temple bangle pair balancing ruby fan crests with oval emerald accents.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Emerald Kundan Heritage Bangle"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-emerald-kundan.jpg"
+            data-jewel-desc="Intricate 22K gold kundan-inspired temple bangle set with deep emerald center stones and golden beadwork."
+            data-jewel-specs="22K BIS 916 Gold|Emerald Stone Setting|In-Store Viewing"
+            style="cursor:pointer;">
+            <div class="arch-badge">Heritage Vault</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-emerald-kundan.jpg" alt="Emerald Kundan Heritage Bangle" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Emerald Kundan Bangles</h3>
+              <p>Vibrant emerald accents framed inside detailed 22K gold filigree and temple borders.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Filigree Ruby Temple Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-filigree-ruby.jpg"
+            data-jewel-desc="Openwork 22K gold filigree bangle pair accented with delicate ruby stones for effortless bridal and festive layering."
+            data-jewel-specs="22K BIS 916 Gold|Openwork Filigree|Ruby Accents"
+            style="cursor:pointer;">
+            <div class="arch-badge">Artisan Filigree</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-filigree-ruby.jpg" alt="Filigree Ruby Temple Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Filigree Ruby Bangles</h3>
+              <p>Airy hand-twisted gold filigree paired with radiant ruby highlights for stacked elegance.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Floral Ruby Nakshi Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-floral-ruby.jpg"
+            data-jewel-desc="Botanical rosette temple bangles crafted in warm 22K antique finish with ruby center buds."
+            data-jewel-specs="22K BIS 916 Gold|Antique Matte Finish|Floral Motifs"
+            style="cursor:pointer;">
+            <div class="arch-badge">Floral Nakshi</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-floral-ruby.jpg" alt="Floral Ruby Nakshi Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Floral Ruby Bangles</h3>
+              <p>Blooming gold rosette carvings illuminated with warm crimson stone centers.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Nakshi Emerald Crest Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-nakshi-emerald.jpg"
+            data-jewel-desc="Sculptural nakshi gold bangles punctuated by rich emerald gemstones and fine granulation."
+            data-jewel-specs="22K BIS 916 Gold|Deep Nakshi Engraving|Emerald Accents"
+            style="cursor:pointer;">
+            <div class="arch-badge">Nakshi Craft</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-nakshi-emerald.jpg" alt="Nakshi Emerald Crest Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Nakshi Emerald Bangles</h3>
+              <p>Hand-chiseled gold relief enriched with deep green stones for auspicious celebrations.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Mayura Peacock Nakshi Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-peacock-nakshi.jpg"
+            data-jewel-desc="Regal peacock silhouettes sculpted continuously around 22K gold bangles in classic South Indian temple style."
+            data-jewel-specs="22K BIS 916 Gold|Peacock Motifs|Madiwala Vault"
+            style="cursor:pointer;">
+            <div class="arch-badge">Mayura Series</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-peacock-nakshi.jpg" alt="Mayura Peacock Nakshi Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Mayura Peacock Bangles</h3>
+              <p>Graceful dancing peacock motifs rendered in antique-burnished 22K temple gold.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Peacock Ruby Kemp Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-peacock-ruby.jpg"
+            data-jewel-desc="Ornamental peacock bangles highlighted by vibrant ruby Kemp stones along a finely beaded rim."
+            data-jewel-specs="22K BIS 916 Gold|Ruby Kemp Stones|Bridal Ready"
+            style="cursor:pointer;">
+            <div class="arch-badge">Bridal Kemp</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-peacock-ruby.jpg" alt="Peacock Ruby Kemp Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Peacock Ruby Bangles</h3>
+              <p>Classic temple peacock craftsmanship paired with luminous crimson Kemp detailing.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Devi Temple Goddess Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-temple-goddess.jpg"
+            data-jewel-desc="Sacred Devi temple carvings framed by architectural mandapam arches in solid 22K BIS 916 gold."
+            data-jewel-specs="22K BIS 916 Gold|Sacred Devi Relief|Heirloom Finish"
+            style="cursor:pointer;">
+            <div class="arch-badge">Sacred Devi</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-temple-goddess.jpg" alt="Devi Temple Goddess Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Temple Goddess Bangles</h3>
+              <p>Revered Devi iconography framed inside hand-carved temple arches.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bangles"
+            data-jewel-title="Crimson Temple Ruby Bangles"
+            data-jewel-tag="Temple Bangles"
+            data-jewel-img="assets/images/products/bangle-temple-ruby.jpg"
+            data-jewel-desc="Bold temple bangles uniting sculpted gold beads with rich ruby accents for timeless wedding stacking."
+            data-jewel-specs="22K BIS 916 Gold|Temple Beadwork|Ruby Accents"
+            style="cursor:pointer;">
+            <div class="arch-badge">Festive Gold</div>
+            <div class="arch-card-media">
+              <img src="assets/images/products/bangle-temple-ruby.jpg" alt="Crimson Temple Ruby Bangles" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Temple Bangles</div>
+              <h3>Temple Ruby Bangles</h3>
+              <p>Balanced temple symmetry crowned with crimson stones and fine gold granulation.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="bridal"
+            data-jewel-title="Maharani Bridal Haram Suite"
+            data-jewel-tag="Bridal &amp; Chains"
+            data-jewel-img="assets/images/bridal-display.jpg"
+            data-jewel-desc="Opulent 22K gold bridal necklace ensemble curated for muhurtham ceremonies and heirloom portraits."
+            data-jewel-specs="22K BIS 916 Gold|Bridal Trousseau|Custom Sizing"
+            style="cursor:pointer;">
+            <div class="arch-badge">Bridal Vault</div>
+            <div class="arch-card-media">
+              <img src="assets/images/bridal-display.jpg" alt="Maharani Bridal Haram Suite" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Bridal &amp; Chains</div>
+              <h3>Maharani Bridal Suite</h3>
+              <p>Grand layered bridal gold haram and matching earrings for South Indian weddings.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="gold"
+            data-jewel-title="Heritage Kundan Collar"
+            data-jewel-tag="22K Gold &amp; Temple"
+            data-jewel-img="assets/images/necklace-kundan.jpg"
+            data-jewel-desc="Handcrafted royal kundan necklace set in 22K gold with luminous pearl drops and meenakari backing."
+            data-jewel-specs="22K BIS 916 Gold|Hand-Set Kundan|Pearl Drops"
+            style="cursor:pointer;">
+            <div class="arch-badge">Royal Kundan</div>
+            <div class="arch-card-media">
+              <img src="assets/images/necklace-kundan.jpg" alt="Heritage Kundan Collar" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">22K Gold &amp; Temple</div>
+              <h3>Heritage Kundan Necklace</h3>
+              <p>Timeless kundan artistry set in warm 22-karat gold for reception evenings.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="gold"
+            data-jewel-title="Temple Bell Jhumkas"
+            data-jewel-tag="22K Gold &amp; Temple"
+            data-jewel-img="assets/images/gold-jhumka.jpg"
+            data-jewel-desc="Traditional South Indian 22K gold dome jhumkas finished with delicate ghungroo pearl drops."
+            data-jewel-specs="22K BIS 916 Gold|Ghungroo Drops|Daily &amp; Festive"
+            style="cursor:pointer;">
+            <div class="arch-badge">Classic Earrings</div>
+            <div class="arch-card-media">
+              <img src="assets/images/gold-jhumka.jpg" alt="Temple Bell Jhumkas" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">22K Gold &amp; Temple</div>
+              <h3>Sancheti Gold Jhumkas</h3>
+              <p>Architectural temple dome jhumkas crafted for balanced comfort and brilliance.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="diamonds"
+            data-jewel-title="Celeste Certified Diamond Suite"
+            data-jewel-tag="Diamonds"
+            data-jewel-img="assets/images/diamond-set.jpg"
+            data-jewel-desc="Natural IGI-certified diamonds set in 18K rose and white gold for modern bridal receptions and anniversaries."
+            data-jewel-specs="IGI Certified Diamonds|18K Hallmarked Gold|Bespoke Fit"
+            style="cursor:pointer;">
+            <div class="arch-badge">Certified Diamonds</div>
+            <div class="arch-card-media">
+              <img src="assets/images/diamond-set.jpg" alt="Celeste Certified Diamond Suite" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Diamonds</div>
+              <h3>Celeste Diamond Suite</h3>
+              <p>Precision-cut natural diamonds arranged in luminous contemporary collars.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
+            </div>
+          </article>
+
+          <article class="arch-card reveal" data-category="diamonds"
+            data-jewel-title="Solitaire Promise Ring"
+            data-jewel-tag="Diamonds"
+            data-jewel-img="assets/images/diamond-ring.jpg"
+            data-jewel-desc="Hand-selected VVS-EF natural diamond solitaire set in precision-engineered 18K gold prongs."
+            data-jewel-specs="Certified Natural Diamond|18K Gold|Custom Ring Sizing"
+            style="cursor:pointer;">
+            <div class="arch-badge">Solitaire Reserve</div>
+            <div class="arch-card-media">
+              <img src="assets/images/diamond-ring.jpg" alt="Solitaire Promise Ring" />
+            </div>
+            <div class="arch-card-body">
+              <div class="arch-card-tag">Diamonds</div>
+              <h3>Eternal Diamond Solitaire</h3>
+              <p>An enduring symbol of commitment crafted with certified brilliance and clarity.</p>
+              <span class="arch-card-link">Inspect Piece →</span>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section-ivory" style="text-align:center;">
-      <div class="container reveal">
-        <div class="eyebrow">Private Consultation</div>
-        <h2>Experience Every Piece in Person</h2>
-        <p class="lead" style="margin:14px auto 28px; color:#3d1924;">
-          We do not sell our creations online. Every Sancheti piece is presented one-on-one at our Bengaluru showroom so you can inspect purity hallmarks, craftsmanship, and bespoke fit firsthand.
-        </p>
-        <a href="contact.html" class="btn-royal"><span class="btn-royal-text">Request Private Viewing</span></a>
       </div>
     </section>
   </main>
-
-  <div id="jewel-modal" class="luxury-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel">
-      <button class="modal-close" aria-label="Close">✕</button>
-      <div class="modal-media"><img id="modal-img" src="" alt="" /></div>
-      <div class="modal-info">
-        <h3 id="modal-cat" style="color:var(--maroon);">Category</h3>
-        <h2 id="modal-title" style="font-size:2.2rem;">Title</h2>
-        <p id="modal-desc" style="color:#3d1924; font-size:0.92rem;"></p>
-        <ul class="spec-list">
-          <li><strong>Purity / Metal</strong><span id="modal-metal"></span></li>
-          <li><strong>Craftsmanship</strong><span id="modal-craft"></span></li>
-          <li><strong>Occasion</strong><span id="modal-occasion"></span></li>
-          <li><strong>Availability</strong><span>Madiwala Showroom Viewing</span></li>
-        </ul>
-        <div style="margin-top:10px;">
-          <a href="contact.html" class="btn-royal"><span class="btn-royal-text">Book Private Viewing</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <button id="concierge-fab" aria-label="Open Sancheti Concierge">✦</button>
-  <div id="concierge-drawer" role="dialog" aria-label="Sancheti Concierge">
-    <h3 style="color:var(--maroon); margin-bottom:4px;">Sancheti Concierge</h3>
-    <p style="font-size:0.8rem; color:#4b2530;">Personal jewellery guidance at our Bengaluru showroom.</p>
-    <a href="contact.html" class="concierge-action">✦ Book a Private Viewing</a>
-    <a href="tel:+919844031802" class="concierge-action">☎ Call +91 98440 31802</a>
-    <a href="https://www.instagram.com/houseofsancheti?hvrq=azJ6cGtlMHJlMTc4" target="_blank" rel="noopener" class="concierge-action">◈ Instagram @houseofsancheti</a>
-  </div>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" style="width:170px; margin-bottom:14px;" />
-          <p style="font-size:0.84rem; color:var(--ivory-70); max-width:30ch;">Crafted in Purity. Built on Trust.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="story.html">Our Story &amp; Heritage</a></li>
-            <li><a href="collections.html">The Vault</a></li>
-            <li><a href="craftsmanship.html">Atelier &amp; Craft</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Connect</h3>
-          <ul class="footer-links">
-            <li><a href="showroom.html">Madiwala Showroom</a></li>
-            <li><a href="contact.html">Private Appointments</a></li>
-          </ul>
-          <div class="social-icons" aria-label="Connect with Sancheti Jewels">
-            <a href="tel:+919844031802" class="icon-btn" aria-label="Call +91 98440 31802" title="Call +91 98440 31802">
-              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" style="height:46px; margin-bottom:1rem;" />
+          <p style="color:var(--muted-ivory); font-size:0.88rem; max-width:320px;">
+            Bengaluru's trusted destination for BIS 916 hallmarked 22K gold, temple nakshi bangles, and certified diamonds since 2000.
+          </p>
+          <div class="social-icons">
+            <a href="tel:+919844031802" class="icon-btn" aria-label="Call Sancheti Jewels" title="Call +91 98440 31802">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </a>
             <a href="https://wa.me/919844031802" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp Sancheti Jewels" title="WhatsApp Concierge">
-              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </a>
             <a href="https://www.instagram.com/houseofsancheti?hvrq=azJ6cGtlMHJlMTc4" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram @houseofsancheti" title="Instagram @houseofsancheti">
-              <svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
           </div>
         </div>
+
         <div>
-          <h3>Bengaluru Flagship</h3>
-          <p style="font-size:0.84rem; color:var(--ivory-70); margin-top:12px;">#14/96, Hosur Main Road, Madiwala, Bengaluru – 560068</p>
+          <div class="footer-title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="craftsmanship.html">Atelier</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Visit</div>
+          <ul class="footer-links">
+            <li><a href="showroom.html">Madiwala Showroom</a></li>
+            <li><a href="contact.html">Private Viewing</a></li>
+            <li><a href="tel:+919844031802">+91 98440 31802</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Showroom Hours</div>
+          <p style="font-size:0.86rem; color:var(--muted-ivory); margin-bottom:0.5rem;">
+            Mon – Sat: 10:00 AM – 8:00 PM<br />
+            Sunday: 10:00 AM – 2:00 PM
+          </p>
+          <p style="font-size:0.82rem; color:var(--gold-bright);">
+            #14/96, Hosur Main Road, Madiwala, Bengaluru – 560068
+          </p>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <span>© 2026 Sancheti Jewels. All Rights Reserved.</span>
-        <span>Editorial Brand Showcase · Non-Ecommerce</span>
+        <span>© 2026 Sancheti Jewels, Bengaluru. All Rights Reserved.</span>
+        <span>BIS 916 Hallmarked · Crafted in Purity</span>
       </div>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="jewel-modal" class="luxury-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="luxury-modal-box">
+      <button class="modal-close" aria-label="Close modal">×</button>
+      <div class="luxury-modal-img">
+        <img id="modal-img" src="assets/images/bangles-gold.jpg" alt="Selected Jewel" />
+      </div>
+      <div class="luxury-modal-body">
+        <div id="modal-tag" class="section-eyebrow">Sancheti Archive</div>
+        <h3 id="modal-title" style="font-size:2rem; color:var(--ivory); margin-bottom:0.8rem;"></h3>
+        <p id="modal-desc" style="color:var(--muted-ivory); font-size:0.92rem;"></p>
+        <div id="modal-specs" class="spec-row"></div>
+        <div class="btn-row">
+          <a id="modal-wa-btn" href="https://wa.me/919844031802" target="_blank" rel="noopener" class="btn-gold">Inquire on WhatsApp</a>
+          <a href="contact.html" class="btn-outline">Book Viewing</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a id="concierge-fab" href="https://wa.me/919844031802" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" title="Chat on WhatsApp">✦</a>
 
   <script src="js/app.js"></script>
 </body>

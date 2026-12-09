@@ -5,142 +5,128 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atelier &amp; Craftsmanship | Sancheti Jewels</title>
   <meta name="description" content="Explore the master karigar artistry, 22K BIS gold purity, diamond certification, and bespoke jewellery process at Sancheti Jewels." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/images/logo-symbol.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div id="scroll-progress" aria-hidden="true"></div>
-  <div id="gem-curtain" aria-hidden="true"></div>
+  <div class="scroll-progress"></div>
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
 
+  <div id="gem-curtain" aria-hidden="true">
+    <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" />
+  </div>
+
   <header class="site-header">
-    <a href="index.html" class="brand-link"><img src="assets/images/logo-primary.png" alt="Sancheti Jewels" /></a>
-    <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html">Home</a>
-      <a href="story.html">Our Story</a>
-      <a href="collections.html">Collections</a>
-      <a href="craftsmanship.html" class="active">Atelier</a>
-      <a href="showroom.html">Showroom</a>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Sancheti Jewels Home">
+        <img src="assets/images/logo-primary.png" alt="Sancheti Jewels Logo" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="craftsmanship.html" class="active">Atelier</a></li>
+        <li><a href="showroom.html">Showroom</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
       <a href="contact.html" class="nav-cta">Private Viewing</a>
-    </nav>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">Master Craftsmanship</div>
-        <h1>The Sancheti Atelier</h1>
-        <p class="lead">
+    <!-- Orbital 3D Hero -->
+    <section class="hero-orbital" style="min-height: 58vh; padding-bottom: 3rem;">
+      <div class="orbit-stage" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orbit b"></div>
+      </div>
+
+      <div class="hero-orbital-content">
+        <div class="section-eyebrow">Master Craftsmanship</div>
+        <h1 class="hero-h1">
+          <span class="word" style="animation-delay:0.06s">The</span>
+          <span class="word gold-word" style="animation-delay:0.16s">Sancheti</span>
+          <span class="word" style="animation-delay:0.26s">Atelier</span>
+        </h1>
+        <p class="hero-sub" style="margin-bottom: 0;">
           Where raw gold and precious stones are transformed through patient handwork, ethical sourcing, and generations of karigar wisdom.
         </p>
       </div>
     </section>
 
-    <section class="section-ivory">
-      <div class="container split">
-        <div class="split-6 reveal">
-          <div class="eyebrow">Interactive Inspection</div>
-          <h2>Inspect Every Facet Through Our Loupe</h2>
-          <p class="lead" style="margin-top:16px; color:#3d1924;">
-            Move your cursor across the heritage Kundan &amp; gold masterpiece to engage our 2.2× jeweller's loupe and witness the intricacy of hand-set stonework.
+    <div class="marquee-band">
+      <div class="marquee-track">
+        <span>Hand-Chiseled 22K Nakshi Gold ✦</span>
+        <span>2.2x Interactive Loupe Inspection ✦</span>
+        <span>BIS 916 Hallmarked Purity ✦</span>
+        <span>IGI Certified Natural Diamonds ✦</span>
+        <span>Hand-Chiseled 22K Nakshi Gold ✦</span>
+        <span>2.2x Interactive Loupe Inspection ✦</span>
+        <span>BIS 916 Hallmarked Purity ✦</span>
+        <span>IGI Certified Natural Diamonds ✦</span>
+      </div>
+    </div>
+
+    <!-- Interactive Loupe -->
+    <section class="section-pad surface-ivory">
+      <div class="container split-editorial">
+        <div class="reveal-left">
+          <div class="section-eyebrow">Interactive Inspection</div>
+          <h2 class="section-title">Inspect Every Facet <em>Through Our Loupe</em></h2>
+          <p class="section-lead" style="margin-bottom:1.25rem;">
+            Move your cursor across the heritage Kundan &amp; gold masterpiece to engage our jeweller's loupe and witness the intricacy of hand-set stonework.
           </p>
-          <p style="margin-top:14px; color:#4b2530;">
+          <p style="color:rgba(43, 7, 18, 0.82); margin-bottom:2rem;">
             Every Sancheti creation undergoes multi-stage inspection—from alloy purity testing to microscopic prong verification—ensuring heirloom durability.
           </p>
+          <a href="collections.html" class="btn-maroon">Explore The Vault</a>
         </div>
-        <div class="split-6 reveal-clip">
-          <div class="loupe-stage">
-            <img src="assets/images/necklace-kundan.jpg" alt="Heritage Kundan Necklace Craftsmanship" />
-            <div class="loupe-lens" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section-maroon">
-      <div class="container split">
-        <div class="split-6 reveal-clip">
-          <div class="framed-photo">
-            <img src="assets/images/craft-karigar.jpg" alt="Traditional Indian Goldsmith Crafting Jewellery" loading="lazy" />
-            <div class="framed-badge">Master Karigars · Handcrafted</div>
-          </div>
-        </div>
-        <div class="split-6 reveal">
-          <div class="eyebrow">The Bespoke Process</div>
-          <h2>From Vision to Heirloom</h2>
-          <div class="process-grid">
-            <div class="anatomy-card">
-              <h3>01 · Consultation</h3>
-              <p style="font-size:0.86rem; color:var(--ivory-70); margin-top:8px;">One-on-one story &amp; occasion discovery with design sketches.</p>
-            </div>
-            <div class="anatomy-card">
-              <h3>02 · Ethical Sourcing</h3>
-              <p style="font-size:0.86rem; color:var(--ivory-70); margin-top:8px;">Conflict-free diamonds and BIS-certified 22K &amp; 18K gold.</p>
-            </div>
-            <div class="anatomy-card">
-              <h3>03 · Handcrafting</h3>
-              <p style="font-size:0.86rem; color:var(--ivory-70); margin-top:8px;">Master karigars hand-chisel, solder, and set each stone.</p>
-            </div>
-            <div class="anatomy-card">
-              <h3>04 · Legacy Polish</h3>
-              <p style="font-size:0.86rem; color:var(--ivory-70); margin-top:8px;">Ultrasonic finishing, hallmark verification, and private reveal.</p>
-            </div>
-          </div>
+        <div class="loupe-stage scroll-3d reveal-right" data-depth="16" data-tilt="4">
+          <img src="assets/images/necklace-kundan.jpg" alt="Heritage Kundan Necklace Craftsmanship" />
+          <div class="loupe-lens" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <section class="section-night">
-      <div class="container">
-        <div class="reveal" style="max-width:740px;">
-          <div class="eyebrow">Knowledge &amp; Transparency</div>
-          <h2>Purity, Gemstones &amp; Care</h2>
+    <!-- Bespoke Process -->
+    <section class="section-pad surface-maroon">
+      <div class="container split-editorial">
+        <div class="editorial-frame scroll-3d reveal-left" data-depth="16" data-tilt="4">
+          <img src="assets/images/craft-karigar.jpg" alt="Traditional Indian Goldsmith Crafting Jewellery" />
         </div>
 
-        <div style="margin-top:34px;">
-          <div class="tab-buttons" role="tablist">
-            <button class="tab-btn active" data-tab="tab-gold">22K BIS Gold</button>
-            <button class="tab-btn" data-tab="tab-diamonds">Certified Diamonds</button>
-            <button class="tab-btn" data-tab="tab-polki">Polki &amp; Gemstones</button>
-            <button class="tab-btn" data-tab="tab-care">Jewellery Care</button>
-          </div>
-
-          <div id="tab-gold" class="tab-panel active">
-            <div class="anatomy-card">
-              <h3>916 Hallmarked Purity</h3>
-              <p style="margin-top:10px; color:var(--ivory-70); max-width:70ch;">
-                Every gold ornament at Sancheti Jewels is crafted in genuine 22K (916) or 18K (750) gold with transparent weight breakdowns and BIS HUID hallmark assurance.
-              </p>
+        <div class="reveal-right">
+          <div class="section-eyebrow">The Bespoke Process</div>
+          <h2 class="section-title">From Vision <em>to Heirloom</em></h2>
+          <div class="process-grid" style="margin-top:1.75rem;">
+            <div class="process-step">
+              <div class="arch-card-tag">01 · Consultation</div>
+              <h3 style="font-size:1.45rem; margin-bottom:0.4rem;">Story &amp; Sketch</h3>
+              <p style="font-size:0.86rem; color:var(--muted-ivory);">One-on-one occasion discovery with custom proportions and motifs.</p>
             </div>
-          </div>
-
-          <div id="tab-diamonds" class="tab-panel">
-            <div class="anatomy-card">
-              <h3>Natural Precision-Cut Diamonds</h3>
-              <p style="margin-top:10px; color:var(--ivory-70); max-width:70ch;">
-                Our solitaires and diamond suites are ethically sourced and accompanied by independent gemological grading reports detailing cut, clarity, colour, and carat weight.
-              </p>
+            <div class="process-step">
+              <div class="arch-card-tag">02 · Sourcing</div>
+              <h3 style="font-size:1.45rem; margin-bottom:0.4rem;">Ethical Purity</h3>
+              <p style="font-size:0.86rem; color:var(--muted-ivory);">Conflict-free certified diamonds and BIS 916 hallmarked 22K gold.</p>
             </div>
-          </div>
-
-          <div id="tab-polki" class="tab-panel">
-            <div class="anatomy-card">
-              <h3>Uncut Polki &amp; Royal Gemstones</h3>
-              <p style="margin-top:10px; color:var(--ivory-70); max-width:70ch;">
-                We celebrate India's royal heritage through natural uncut polki diamonds, rubies, emeralds, and pearls set with traditional gold foil.
-              </p>
+            <div class="process-step">
+              <div class="arch-card-tag">03 · Karigari</div>
+              <h3 style="font-size:1.45rem; margin-bottom:0.4rem;">Handcrafting</h3>
+              <p style="font-size:0.86rem; color:var(--muted-ivory);">Master karigars hand-chisel, solder, and set each stone by hand.</p>
             </div>
-          </div>
-
-          <div id="tab-care" class="tab-panel">
-            <div class="anatomy-card">
-              <h3>Preserving Your Heirlooms</h3>
-              <p style="margin-top:10px; color:var(--ivory-70); max-width:70ch;">
-                Store each piece individually in soft velvet-lined compartments, apply fragrances before wearing jewels, and visit our Madiwala showroom for complimentary cleaning and prong checks.
-              </p>
+            <div class="process-step">
+              <div class="arch-card-tag">04 · Finish</div>
+              <h3 style="font-size:1.45rem; margin-bottom:0.4rem;">Legacy Reveal</h3>
+              <p style="font-size:0.86rem; color:var(--muted-ivory);">Ultrasonic finishing, hallmark verification, and private family viewing.</p>
             </div>
           </div>
         </div>
@@ -148,60 +134,66 @@
     </section>
   </main>
 
-  <button id="concierge-fab" aria-label="Open Sancheti Concierge">✦</button>
-  <div id="concierge-drawer" role="dialog" aria-label="Sancheti Concierge">
-    <h3 style="color:var(--maroon); margin-bottom:4px;">Sancheti Concierge</h3>
-    <p style="font-size:0.8rem; color:#4b2530;">Personal jewellery guidance at our Bengaluru showroom.</p>
-    <a href="contact.html" class="concierge-action">✦ Book a Private Viewing</a>
-    <a href="tel:+919844031802" class="concierge-action">☎ Call +91 98440 31802</a>
-    <a href="https://www.instagram.com/houseofsancheti?hvrq=azJ6cGtlMHJlMTc4" target="_blank" rel="noopener" class="concierge-action">◈ Instagram @houseofsancheti</a>
-  </div>
-
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" style="width:170px; margin-bottom:14px;" />
-          <p style="font-size:0.84rem; color:var(--ivory-70); max-width:30ch;">Crafted in Purity. Built on Trust.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="story.html">Our Story &amp; Heritage</a></li>
-            <li><a href="collections.html">The Vault</a></li>
-            <li><a href="craftsmanship.html">Atelier &amp; Craft</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Connect</h3>
-          <ul class="footer-links">
-            <li><a href="showroom.html">Madiwala Showroom</a></li>
-            <li><a href="contact.html">Private Appointments</a></li>
-          </ul>
-          <div class="social-icons" aria-label="Connect with Sancheti Jewels">
-            <a href="tel:+919844031802" class="icon-btn" aria-label="Call +91 98440 31802" title="Call +91 98440 31802">
-              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          <img src="assets/images/logo-primary.png" alt="Sancheti Jewels" style="height:46px; margin-bottom:1rem;" />
+          <p style="color:var(--muted-ivory); font-size:0.88rem; max-width:320px;">
+            Bengaluru's trusted destination for BIS 916 hallmarked 22K gold, temple nakshi bangles, and certified diamonds since 2000.
+          </p>
+          <div class="social-icons">
+            <a href="tel:+919844031802" class="icon-btn" aria-label="Call Sancheti Jewels" title="Call +91 98440 31802">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             </a>
             <a href="https://wa.me/919844031802" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp Sancheti Jewels" title="WhatsApp Concierge">
-              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.14.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </a>
             <a href="https://www.instagram.com/houseofsancheti?hvrq=azJ6cGtlMHJlMTc4" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram @houseofsancheti" title="Instagram @houseofsancheti">
-              <svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.4a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
           </div>
         </div>
+
         <div>
-          <h3>Bengaluru Flagship</h3>
-          <p style="font-size:0.84rem; color:var(--ivory-70); margin-top:12px;">#14/96, Hosur Main Road, Madiwala, Bengaluru – 560068</p>
+          <div class="footer-title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="story.html">Our Story</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="craftsmanship.html">Atelier</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Visit</div>
+          <ul class="footer-links">
+            <li><a href="showroom.html">Madiwala Showroom</a></li>
+            <li><a href="contact.html">Private Viewing</a></li>
+            <li><a href="tel:+919844031802">+91 98440 31802</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Showroom Hours</div>
+          <p style="font-size:0.86rem; color:var(--muted-ivory); margin-bottom:0.5rem;">
+            Mon – Sat: 10:00 AM – 8:00 PM<br />
+            Sunday: 10:00 AM – 2:00 PM
+          </p>
+          <p style="font-size:0.82rem; color:var(--gold-bright);">
+            #14/96, Hosur Main Road, Madiwala, Bengaluru – 560068
+          </p>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <span>© 2026 Sancheti Jewels. All Rights Reserved.</span>
-        <span>Editorial Brand Showcase · Non-Ecommerce</span>
+        <span>© 2026 Sancheti Jewels, Bengaluru. All Rights Reserved.</span>
+        <span>BIS 916 Hallmarked · Crafted in Purity</span>
       </div>
     </div>
   </footer>
+
+  <a id="concierge-fab" href="https://wa.me/919844031802" target="_blank" rel="noopener" aria-label="WhatsApp Concierge" title="Chat on WhatsApp">✦</a>
 
   <script src="js/app.js"></script>
 </body>
