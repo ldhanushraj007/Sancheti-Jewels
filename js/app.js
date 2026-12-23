@@ -343,31 +343,88 @@ function initJewelModal() {
   });
 }
 
-/* 11. Interactive Jeweller's Loupe Magnification */
+/* 11. Interactive Jeweller's Loupe Magnification (Desktop Hover + Mobile Touch Drag) */
 function initLoupeStage() {
-  const stage = document.querySelector('.loupe-stage');
-  if (!stage) return;
-  const img = stage.querySelector('img');
-  const lens = stage.querySelector('.loupe-lens');
-  if (!img || !lens) return;
+  const stages = document.querySelectorAll('.loupe-stage, .arch-card-media, .luxury-modal-img');
+  if (!stages.length) return;
 
-  stage.addEventListener('mousemove', (e) => {
-    const rect = stage.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const px = (x / rect.width) * 100;
-    const py = (y / rect.height) * 100;
+  stages.forEach((stage) => {
+    const img = stage.querySelector('img');
+    if (!img) return;
 
-    lens.style.opacity = '1';
-    lens.style.left = `${x}px`;
-    lens.style.top = `${y}px`;
-    lens.style.backgroundImage = `url('${img.src}')`;
-    lens.style.backgroundSize = `${rect.width * 2.1}px ${rect.height * 2.1}px`;
-    lens.style.backgroundPosition = `${px}% ${py}%`;
-  });
+    let lens = stage.querySelector('.loupe-lens');
+    if (!lens) {
+      lens = document.createElement('div');
+      lens.className = 'loupe-lens';
+      lens.setAttribute('aria-hidden', 'true');
+      stage.appendChild(lens);
+    }
 
-  stage.addEventListener('mouseleave', () => {
-    lens.style.opacity = '0';
+    const updateLens = (clientX, clientY, isTouch) => {
+      const rect = stage.getBoundingClientRect();
+      const rawX = clientX - rect.left;
+      const rawY = clientY - rect.top;
+      const x = Math.max(0, Math.min(rect.width, rawX));
+      const y = Math.max(0, Math.min(rect.height, rawY));
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+
+      // Offset upward on touch so finger doesn't cover the magnified detail
+      const lensY = isTouch ? Math.max(48, y - 72) : y;
+
+      lens.style.opacity = '1';
+      lens.style.left = `${x}px`;
+      lens.style.top = `${lensY}px`;
+      lens.style.backgroundImage = `url('${img.src}')`;
+      lens.style.backgroundSize = `${rect.width * 2.2}px ${rect.height * 2.2}px`;
+      lens.style.backgroundPosition = `${px}% ${py}%`;
+    };
+
+    const hideLens = () => {
+      lens.style.opacity = '0';
+    };
+
+    // Desktop hover
+    stage.addEventListener('mousemove', (e) => updateLens(e.clientX, e.clientY, false));
+    stage.addEventListener('mouseleave', hideLens);
+
+    // Mobile touch (immediate on loupe-stage / modal; hold-and-drag on collection cards)
+    const isDedicatedStage = stage.classList.contains('loupe-stage') || stage.classList.contains('luxury-modal-img');
+    let touchTimer = null;
+    let touchActive = false;
+
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (isDedicatedStage) {
+        touchActive = true;
+        updateLens(t.clientX, t.clientY, true);
+      } else {
+        touchTimer = setTimeout(() => {
+          touchActive = true;
+          updateLens(t.clientX, t.clientY, true);
+        }, 160);
+      }
+    }, { passive: true });
+
+    stage.addEventListener('touchmove', (e) => {
+      if (!touchActive || e.touches.length !== 1) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      updateLens(t.clientX, t.clientY, true);
+    }, { passive: false });
+
+    const endTouch = () => {
+      if (touchTimer) {
+        clearTimeout(touchTimer);
+        touchTimer = null;
+      }
+      touchActive = false;
+      hideLens();
+    };
+
+    stage.addEventListener('touchend', endTouch, { passive: true });
+    stage.addEventListener('touchcancel', endTouch, { passive: true });
   });
 }
 

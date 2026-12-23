@@ -828,6 +828,30 @@ h1, h2, h3, h4, .serif {
   aspect-ratio: 4 / 4.6;
   overflow: hidden;
   background: #14030B;
+  cursor: zoom-in;
+}
+
+.luxury-modal-img {
+  position: relative;
+  background: #14030B;
+  min-height: 360px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.loupe-lens {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-bright);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.65);
+  background-repeat: no-repeat;
+  transition: opacity 0.18s ease;
+  z-index: 6;
 }
 
 .arch-card-media img {
@@ -1760,6 +1784,11 @@ h1, h2, h3, h4, .serif {
 
   .luxury-modal-body {
     padding: 1.35rem;
+  }
+
+  .loupe-lens {
+    width: 112px;
+    height: 112px;
   }
 
   .filter-bar {
