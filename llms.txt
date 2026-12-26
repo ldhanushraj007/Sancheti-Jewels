@@ -24,12 +24,12 @@
 - Silver Articles
 
 ## Key Pages
-- [Home](https://house-of-sancheti.vercel.app/): Brand overview, signature collections, editorial lookbook, and showroom introduction.
-- [Our Story](https://house-of-sancheti.vercel.app/story.html): Heritage since 1980, vision, mission, and brand symbolism.
-- [Collections](https://house-of-sancheti.vercel.app/collections.html): Curated vault of all 10 official categories with interactive 2.2x jeweller's loupe zoom.
-- [Our Craft](https://house-of-sancheti.vercel.app/craftsmanship.html): HUID quality assurance, interactive loupe inspection, and bespoke 4-step process.
-- [Showroom](https://house-of-sancheti.vercel.app/showroom.html): Madiwala, Bengaluru flagship showroom address, hours, gallery, and Google Map.
-- [Contact](https://house-of-sancheti.vercel.app/contact.html): Private viewing appointment request via WhatsApp and frequently asked questions.
+- [Home](https://www.sanchetijewels.com/): Brand overview, signature collections, editorial lookbook, and showroom introduction.
+- [Our Story](https://www.sanchetijewels.com/story.html): Heritage since 1980, vision, mission, and brand symbolism.
+- [Collections](https://www.sanchetijewels.com/collections.html): Curated vault of all 10 official categories with interactive 2.2x jeweller's loupe zoom.
+- [Our Craft](https://www.sanchetijewels.com/craftsmanship.html): HUID quality assurance, interactive loupe inspection, and bespoke 4-step process.
+- [Showroom](https://www.sanchetijewels.com/showroom.html): Madiwala, Bengaluru flagship showroom address, hours, gallery, and Google Map.
+- [Contact](https://www.sanchetijewels.com/contact.html): Private viewing appointment request via WhatsApp and frequently asked questions.
 
 ## Policies & Accuracy Notes
 - Sancheti Jewels does not sell jewellery through online checkout or e-commerce; every piece is inspected in person at the Madiwala showroom.
